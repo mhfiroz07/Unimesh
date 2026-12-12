@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "routine": {
+    "title": "CSE 3-II — Section A",
+    "institution": "Bangladesh Army International University of Science and Technology (BAIUST)",
+    "department": "Department of Computer Science and Engineering",
+    "batch": "3-II-A",
+    "section": "A",
+    "termLabel": "After Midterm",
+    "routineVersion": "v3",
+    "timeZone": "Asia/Dhaka",
+    "activeDays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "activeHours": {
+      "start": "09:00",
+      "end": "15:55"
+    },
+    "timeFormat": "24-hour",
+    "notes": [
+      "This is a recurring weekly routine; no effective calendar date was supplied.",
+      "Course titles were not present in the source routine, so only course codes are stored.",
+      "Sunday CSE-321 and Tuesday CSE-327 were confirmed as Theory by the user."
+    ]
+  },
+  "faculty": [
+    {
+      "code": "MJJ",
+      "name": "Mofrad Jamil Joy",
+      "courseCodes": [
+        "CSE-321",
+        "CSE-322"
+      ]
+    },
+    {
+      "code": "MYA",
+      "name": "Md. Yeakob Ali",
+      "courseCodes": [
+        "CSE-323",
+        "CSE-324"
+      ]
+    },
+    {
+      "code": "FKC",
+      "name": "Md. Fahim Kabir Chowdhury",
+      "courseCodes": [
+        "CSE-325",
+        "CSE-326"
+      ]
+    },
+    {
+      "code": "KMS",
+      "name": "Khandakar Md. Shafin",
+      "courseCodes": [
+        "CSE-327",
+        "CSE-328"
+      ]
+    },
+    {
+      "code": "KJR",
+      "name": "Khandakar Jannatul Ritu",
+      "courseCodes": [
+        "CSE-329"
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Arifur Rahaman",
+      "courseCodes": [
+        "CSE-301"
+      ]
+    }
+  ],
+  "classSessions": [
+    {
+      "id": "sun-cse-322-lab",
+      "day": "Sunday",
+      "dayOfWeek": 0,
+      "courseCode": "CSE-322",
+      "displayName": "CSE-322 (A)",
+      "classType": "Lab",
+      "facultyCode": "MJJ",
+      "facultyName": "Mofrad Jamil Joy",
+      "roomCode": "LR-413",
+      "roomName": "CS Lab",
+      "startTime": "09:00",
+      "endTime": "10:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "sun-cse-323-theory",
+      "day": "Sunday",
+      "dayOfWeek": 0,
+      "courseCode": "CSE-323",
+      "displayName": "CSE-323",
+      "classType": "Theory",
+      "facultyCode": "MYA",
+      "facultyName": "Md. Yeakob Ali",
+      "roomCode": "RN-310",
+      "roomName": null,
+      "startTime": "11:00",
+      "endTime": "12:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "sun-cse-321-theory",
+      "day": "Sunday",
+      "dayOfWeek": 0,
+      "courseCode": "CSE-321",
+      "displayName": "CSE-321",
+      "classType": "Theory",
+      "facultyCode": "MJJ",
+      "facultyName": "Mofrad Jamil Joy",
+      "roomCode": "RN-307",
+      "roomName": null,
+      "startTime": "13:00",
+      "endTime": "13:55",
+      "durationMinutes": 55
+    },
+    {
+      "id": "sun-cse-301-lab",
+      "day": "Sunday",
+      "dayOfWeek": 0,
+      "courseCode": "CSE-301",
+      "displayName": "CSE-301",
+      "classType": "Lab",
+      "facultyCode": "AR",
+      "facultyName": "Arifur Rahaman",
+      "roomCode": "LR-414",
+      "roomName": "SE Lab",
+      "startTime": "14:00",
+      "endTime": "15:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "mon-cse-324-lab",
+      "day": "Monday",
+      "dayOfWeek": 1,
+      "courseCode": "CSE-324",
+      "displayName": "CSE-324 (A)",
+      "classType": "Lab",
+      "facultyCode": "MYA",
+      "facultyName": "Md. Yeakob Ali",
+      "roomCode": "LR-407B",
+      "roomName": "AI Lab",
+      "startTime": "09:00",
+      "endTime": "11:55",
+      "durationMinutes": 175
+    },
+    {
+      "id": "mon-cse-326-lab",
+      "day": "Monday",
+      "dayOfWeek": 1,
+      "courseCode": "CSE-326",
+      "displayName": "CSE-326 (A)",
+      "classType": "Lab",
+      "facultyCode": "FKC",
+      "facultyName": "Md. Fahim Kabir Chowdhury",
+      "roomCode": "LR-408",
+      "roomName": "MP Lab",
+      "startTime": "12:00",
+      "endTime": "14:55",
+      "durationMinutes": 175
+    },
+    {
+      "id": "tue-cse-328-lab",
+      "day": "Tuesday",
+      "dayOfWeek": 2,
+      "courseCode": "CSE-328",
+      "displayName": "CSE-328 (A)",
+      "classType": "Lab",
+      "facultyCode": "KMS",
+      "facultyName": "Khandakar Md. Shafin",
+      "roomCode": "LR-412",
+      "roomName": "NET Lab",
+      "startTime": "09:00",
+      "endTime": "11:55",
+      "durationMinutes": 175
+    },
+    {
+      "id": "tue-cse-325-theory",
+      "day": "Tuesday",
+      "dayOfWeek": 2,
+      "courseCode": "CSE-325",
+      "displayName": "CSE-325",
+      "classType": "Theory",
+      "facultyCode": "FKC",
+      "facultyName": "Md. Fahim Kabir Chowdhury",
+      "roomCode": "RN-310",
+      "roomName": null,
+      "startTime": "12:00",
+      "endTime": "13:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "tue-cse-327-theory",
+      "day": "Tuesday",
+      "dayOfWeek": 2,
+      "courseCode": "CSE-327",
+      "displayName": "CSE-327",
+      "classType": "Theory",
+      "facultyCode": "KMS",
+      "facultyName": "Khandakar Md. Shafin",
+      "roomCode": "RN-310",
+      "roomName": null,
+      "startTime": "15:00",
+      "endTime": "15:55",
+      "durationMinutes": 55
+    },
+    {
+      "id": "wed-cse-327-theory",
+      "day": "Wednesday",
+      "dayOfWeek": 3,
+      "courseCode": "CSE-327",
+      "displayName": "CSE-327",
+      "classType": "Theory",
+      "facultyCode": "KMS",
+      "facultyName": "Khandakar Md. Shafin",
+      "roomCode": "RN-310",
+      "roomName": null,
+      "startTime": "11:00",
+      "endTime": "12:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "wed-cse-321-theory",
+      "day": "Wednesday",
+      "dayOfWeek": 3,
+      "courseCode": "CSE-321",
+      "displayName": "CSE-321",
+      "classType": "Theory",
+      "facultyCode": "MJJ",
+      "facultyName": "Mofrad Jamil Joy",
+      "roomCode": "RN-312",
+      "roomName": null,
+      "startTime": "13:00",
+      "endTime": "14:55",
+      "durationMinutes": 115
+    },
+    {
+      "id": "wed-cse-325-theory",
+      "day": "Wednesday",
+      "dayOfWeek": 3,
+      "courseCode": "CSE-325",
+      "displayName": "CSE-325",
+      "classType": "Theory",
+      "facultyCode": "FKC",
+      "facultyName": "Md. Fahim Kabir Chowdhury",
+      "roomCode": "RN-312",
+      "roomName": null,
+      "startTime": "15:00",
+      "endTime": "15:55",
+      "durationMinutes": 55
+    },
+    {
+      "id": "thu-cse-329-theory",
+      "day": "Thursday",
+      "dayOfWeek": 4,
+      "courseCode": "CSE-329",
+      "displayName": "CSE-329",
+      "classType": "Theory",
+      "facultyCode": "KJR",
+      "facultyName": "Khandakar Jannatul Ritu",
+      "roomCode": "RN-310",
+      "roomName": null,
+      "startTime": "09:00",
+      "endTime": "10:55",
+      "durationMinutes": 115
+    }
+  ],
+  "nonClassBlocks": [
+    {
+      "id": "mon-free-last-period",
+      "day": "Monday",
+      "dayOfWeek": 1,
+      "blockType": "Free",
+      "label": "Free",
+      "startTime": "15:00",
+      "endTime": "15:55"
+    },
+    {
+      "id": "tue-break",
+      "day": "Tuesday",
+      "dayOfWeek": 2,
+      "blockType": "Break",
+      "label": "Break",
+      "startTime": "14:00",
+      "endTime": "14:55"
+    },
+    {
+      "id": "wed-no-class-allowed",
+      "day": "Wednesday",
+      "dayOfWeek": 3,
+      "blockType": "NoClassAllowed",
+      "label": "No Class Allowed",
+      "startTime": "09:00",
+      "endTime": "10:55"
+    },
+    {
+      "id": "thu-no-further-classes",
+      "day": "Thursday",
+      "dayOfWeek": 4,
+      "blockType": "Free",
+      "label": "No Further Classes on Thursday",
+      "startTime": "11:00",
+      "endTime": "15:55"
+    }
+  ],
+  "summary": {
+    "classSessionCount": 13,
+    "facultyCount": 6,
+    "courseCodeCount": 10,
+    "workingDayCount": 5
+  },
+  "courses": [
+    {
+      "courseCode": "CSE-301",
+      "courseTitle": null,
+      "facultyCode": "AR",
+      "classTypes": [
+        "Lab"
+      ]
+    },
+    {
+      "courseCode": "CSE-321",
+      "courseTitle": null,
+      "facultyCode": "MJJ",
+      "classTypes": [
+        "Theory"
+      ]
+    },
+    {
+      "courseCode": "CSE-322",
+      "courseTitle": null,
+      "facultyCode": "MJJ",
+      "classTypes": [
+        "Lab"
+      ],
+      "section": "A"
+    },
+    {
+      "courseCode": "CSE-323",
+      "courseTitle": null,
+      "facultyCode": "MYA",
+      "classTypes": [
+        "Theory"
+      ]
+    },
+    {
+      "courseCode": "CSE-324",
+      "courseTitle": null,
+      "facultyCode": "MYA",
+      "classTypes": [
+        "Lab"
+      ],
+      "section": "A"
+    },
+    {
+      "courseCode": "CSE-325",
+      "courseTitle": null,
+      "facultyCode": "FKC",
+      "classTypes": [
+        "Theory"
+      ]
+    },
+    {
+      "courseCode": "CSE-326",
+      "courseTitle": null,
+      "facultyCode": "FKC",
+      "classTypes": [
+        "Lab"
+      ],
+      "section": "A"
+    },
+    {
+      "courseCode": "CSE-327",
+      "courseTitle": null,
+      "facultyCode": "KMS",
+      "classTypes": [
+        "Theory"
+      ]
+    },
+    {
+      "courseCode": "CSE-328",
+      "courseTitle": null,
+      "facultyCode": "KMS",
+      "classTypes": [
+        "Lab"
+      ],
+      "section": "A"
+    },
+    {
+      "courseCode": "CSE-329",
+      "courseTitle": null,
+      "facultyCode": "KJR",
+      "classTypes": [
+        "Theory"
+      ]
+    }
+  ]
+}
