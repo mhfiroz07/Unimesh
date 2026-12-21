@@ -1,5 +1,4 @@
 import { STATUSES } from "./data-format.js";
-
 export const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -10,11 +9,9 @@ export const el = (tag, props = {}, ...kids) => {
   for (const c of kids.flat()) if (c != null) n.append(c);
   return n;
 };
-
 export const fmt = (ts) =>
   ts?.toDate ? ts.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "just now";
 export const dateOnly = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-
 const ERRORS = {
   "auth/invalid-credential": "Wrong email or password.",
   "auth/invalid-email": "Enter a valid email address.",
@@ -37,14 +34,11 @@ export const failed = (e) =>
     el("p", { class: "empty-hint" }, `${errMsg(e)} Reload the page to try again.`));
 export const labeled = (label, input, hint) =>
   el("label", { class: "field" }, el("span", {}, label), hint ? el("span", { class: "muted small" }, hint) : null, input);
-
-// Columns match the Google Doc table, in the same order, with the same labels.
 export const COLS = [
   ["course", "Course"], ["code", "Code"], ["credit", "Credit"], ["teacher", "Teacher"],
   ["contact", "Phone / Email"], ["communication", "Primary communication"], ["office", "Office hours"],
   ["classroomCode", "Google Classroom code"],
 ];
-
 export const classroomTable = (items, onDelete) =>
   el("div", { class: "table-wrap" }, el("table", { class: "doc" },
     el("caption", { class: "sr" }, "Courses"),
@@ -55,18 +49,14 @@ export const classroomTable = (items, onDelete) =>
       ...COLS.map(([k, label]) => el("td", { "data-label": label }, c[k] || null)),
       onDelete ? el("td", { "data-label": "Action" },
         el("button", { class: "btn danger", onclick: () => onDelete(c) }, "Delete")) : null)))));
-
 export const noticeCard = (n, actions) =>
   el("article", { class: "notice" },
     el("p", { class: "stamp" }, fmt(n.createdAt)), el("h3", {}, n.title),
     n.body ? el("p", { class: "text" }, n.body) : null, actions);
-
 export const commentItem = (c, actions) =>
   el("div", { class: "comment" },
     el("div", { class: "row" }, el("strong", {}, c.name || "Student"), el("span", { class: "muted small" }, fmt(c.createdAt))),
     el("p", { class: "text" }, c.text), actions);
-
-// ---------- Tasks: status from the clock, Google Calendar link, .ics ----------
 const pad = (n) => String(n).padStart(2, "0");
 const utc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
 const nextDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
@@ -77,9 +67,6 @@ const span = (t) => {
   const e = t.end?.toDate ? t.end.toDate() : new Date(s.getTime() + 3600000);     // no end time: 1 hour
   return [s, e];
 };
-
-// A task is upcoming, then due soon (under 24 hours before the start), then happening now,
-// then done once the end time passes. The page re-checks the clock every 30 seconds.
 export const isClassTest = (t) => t.type === "Class Test";   // class tests get their own tab; every other type goes under Tasks
 const MANUAL = new Set(STATUSES.map(([v]) => v).filter(Boolean));
 export const taskStatus = (t) => {
@@ -103,19 +90,17 @@ export const gcalUrl = (t) => {
 const downloadIcs = (t) => {
   const [s, e] = span(t);
   const esc = (x) => (x || "").replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
-  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Class Hub//EN", "BEGIN:VEVENT",
-    `UID:${s.getTime()}-${Math.random().toString(36).slice(2)}@classhub`, `DTSTAMP:${utc(new Date())}`,
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unimesh//EN", "BEGIN:VEVENT",
+    `UID:${s.getTime()}-${Math.random().toString(36).slice(2)}@unimesh`, `DTSTAMP:${utc(new Date())}`,
     t.allDay ? `DTSTART;VALUE=DATE:${day(s)}` : `DTSTART:${utc(s)}`,
     t.allDay ? `DTEND;VALUE=DATE:${day(e)}` : `DTEND:${utc(e)}`, `SUMMARY:${esc(t.title)}`,
     `DESCRIPTION:${esc([t.course, t.details].filter(Boolean).join("\n"))}`,
-    // all-day events start at 00:00, so -15h rings at 09:00 the day before
     "BEGIN:VALARM", t.allDay ? "TRIGGER:-PT15H" : "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Reminder", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const url = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
   el("a", { href: url, download: "task.ics" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-
 const when = (t) => {
   const [s, e] = span(t), o = { dateStyle: "medium", timeStyle: "short" };
   if (t.allDay) return `${s.toLocaleDateString([], { dateStyle: "full" })} · All day`;
@@ -123,7 +108,6 @@ const when = (t) => {
     ? `${s.toLocaleString([], o)} to ${e.toLocaleTimeString([], { timeStyle: "short" })}`
     : `${s.toLocaleString([], o)} to ${e.toLocaleString([], o)}`;
 };
-
 export const taskCard = (t, actions) => {
   const st = taskStatus(t), [s] = span(t);
   return el("article", { class: `task ${st}` },
@@ -142,7 +126,6 @@ export const taskCard = (t, actions) => {
         actions)));
 };
 
-// ---------- Tabs, one per section of the doc. The tab name is kept in the URL hash. ----------
 export function tabs(defs, render) {
   const bar = el("nav", { class: "tabs", role: "tablist" });
   const body = el("div", { class: "panel", role: "tabpanel", id: "panel" });

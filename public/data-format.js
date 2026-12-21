@@ -1,18 +1,9 @@
-// Shared by the paste importer and the JSON importer, so both accept and reject the same things.
-// No Firebase imports here: this file only turns loose input into clean records.
-
 export const TYPES = ["Assignment", "Class Test", "Quiz", "Exam", "Lab", "Class", "Other"];
-
-// The CR can set a task's status by hand. "" means automatic: worked out from the clock.
 export const STATUSES = [["", "Auto (by time)"], ["upcoming", "Upcoming"], ["soon", "Due soon"],
   ["rescheduled", "Rescheduled"], ["done", "Done"]];
-
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 export const norm = (h) => String(h ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
-// For duplicate checks. Unlike norm() it keeps non-Latin letters, so Bengali titles do not all look the same.
 const fold = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
-
-// Header or JSON key (after norm) -> the field name stored in Firestore.
 export const ALIAS = {
   courses: { course: "course", coursename: "course", subject: "course", title: "course", code: "code", coursecode: "code",
     credit: "credit", credits: "credit", teacher: "teacher", instructor: "teacher", faculty: "teacher",
@@ -43,11 +34,6 @@ export const normStatus = (v) => { const n = norm(v); return has(STATUS_ALIAS, n
 export const normType = (v) => { const n = norm(v); return has(TYPE_ALIAS, n) ? TYPE_ALIAS[n] : "Other"; };
 
 export const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-
-// "2026-11-10"          -> that day, all day
-// "2026-11-10 14:00"    -> 14:00 local time (also "T14:00")
-// "2 Nov 2026"          -> that day, all day (a table copied from a Google Doc)
-// "2026-11-10T14:00+06:00" or a number (epoch ms) -> exact moment
 export function parseWhen(v) {
   if (typeof v === "number") { const d = new Date(v); return isNaN(d) ? null : { date: d, allDay: false }; }
   if (typeof v !== "string") return null;
@@ -65,16 +51,12 @@ export function parseWhen(v) {
   const hasTime = /\d{1,2}:\d{2}/.test(s);
   return { date: hasTime ? d : startOfDay(d), allDay: !hasTime };
 }
-
 const boolish = (v) => {
   if (typeof v === "boolean") return v;
   if (typeof v === "string") { const t = v.trim().toLowerCase(); if (/^(true|yes|1)$/.test(t)) return true; if (/^(false|no|0)$/.test(t)) return false; }
   return undefined;
 };
 const text = (v) => (v == null ? "" : typeof v === "string" ? v.trim() : typeof v === "number" || typeof v === "boolean" ? String(v) : "");
-
-// One loose row -> a clean record, or a reason it was skipped.
-// Returns { rec, ignored } or { skip, ignored }. Dates come back as Date objects (the caller makes Timestamps).
 export function normalizeRecord(col, raw, { defaultType } = {}) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { skip: "is not an object", ignored: [] };
   const d = {}, ignored = [];
@@ -101,20 +83,15 @@ export function normalizeRecord(col, raw, { defaultType } = {}) {
   }
   return { rec, ignored };
 }
-
-// Same record, same key. Used to skip things that are already on the site.
 export const dedupeKey = (col, r) =>
   col === "courses" ? `${fold(r.code)}|${fold(r.course)}`
   : col === "tasks" ? `${fold(r.title)}|${fold(r.course)}|${(r.start?.toMillis ? r.start.toMillis() : r.start?.getTime?.()) ?? ""}`
   : `${fold(r.title)}|${fold(r.body)}`;
-
-// ---------- JSON files ----------
 export const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_ROWS = 2000;
 const SECTION = { courses: "courses", course: "courses", classroom: "courses", tasks: "tasks", task: "tasks",
   notices: "notices", notice: "notices" };
 const META = new Set(["version", "meta", "source", "schema", "generatedat", "note", "notes", "description", "comment"]);
-
 export function parseJsonText(src) {
   let data;
   try { data = JSON.parse(String(src).replace(/^\uFEFF/, "")); }
@@ -142,8 +119,6 @@ export function parseJsonText(src) {
   if (!found) return { error: 'No "courses", "tasks" or "notices" list found in this file.' };
   return { parsed: out };
 }
-
-// A small file people can download and edit.
 export const EXAMPLE = {
   version: 1,
   courses: [{ course: "Machine Learning", code: "CSE-411", credit: "3", teacher: "Teacher name",
