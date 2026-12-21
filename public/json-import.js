@@ -1,26 +1,20 @@
 import { db, collection, getDocs, writeBatch, doc, Timestamp } from "./firebase.js";
 import { el, errMsg } from "./common.js";
 import { parseJsonText, dedupeKey, EXAMPLE, MAX_FILE_BYTES, TYPES } from "./data-format.js";
-
 const SECTIONS = [["courses", "Classroom", "course"], ["tasks", "Tasks", "task"], ["notices", "Notices", "notice"]];
 const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const off = (cond) => (cond ? { disabled: "" } : {});     // el() sets any attribute it is given, so leave it out instead of passing null
 const kb = (b) => (b < 1024 ? `${b} B` : `${Math.round(b / 1024)} KB`);
-
-// A record from a file -> the document stored in Firestore.
 export const toDoc = (col, r, ms) => {
   const d = { ...r, createdAt: Timestamp.fromMillis(ms) };      // createdAt keeps the order of the file
   if (col === "tasks") { d.start = Timestamp.fromDate(r.start); d.end = r.end ? Timestamp.fromDate(r.end) : null; }
   return d;
 };
-
 async function loadExisting() {
   const o = {};
   for (const [c] of SECTIONS) o[c] = new Set((await getDocs(collection(db, c))).docs.map((d) => dedupeKey(c, d.data())));
   return o;
 }
-
-// Combine every valid file into one list per collection and sort each record into: new, already there, repeated.
 function plan(entries, existing, skipDupes) {
   const res = {}, seen = {};
   for (const [c] of SECTIONS) { res[c] = { fresh: [], dupes: 0, invalid: 0 }; seen[c] = new Set(); }
@@ -38,7 +32,6 @@ function plan(entries, existing, skipDupes) {
   }
   return res;
 }
-
 export function jsonImportView() {
   let entries = [];           // one per chosen file: { id, name, size, result }
   let existing = null;        // what is already on the site, fetched once per batch of files
@@ -47,8 +40,6 @@ export function jsonImportView() {
   const dyn = el("div");
   const skip = el("input", { type: "checkbox", checked: "" });
   skip.addEventListener("change", () => { existingErr = ""; render(); });
-
-  // ---------- reading files ----------
   async function addFiles(files) {
     note = null;
     for (const f of files) {
@@ -62,8 +53,6 @@ export function jsonImportView() {
     }
     render();
   }
-
-  // ---------- importing ----------
   async function run(p) {
     busy = true; note = null; render();
     const todo = SECTIONS.map(([c]) => [c, p[c].fresh]).filter(([, r]) => r.length);
@@ -94,8 +83,6 @@ export function jsonImportView() {
     try { existing = await loadExisting(); } catch (e) { existingErr = errMsg(e); }
     loading = false; render();
   }
-
-  // ---------- drawing ----------
   function render() {
     const valid = entries.filter((e) => e.result.parsed);
     if (valid.length && skip.checked && !existing && !loading && !existingErr) fetchExisting();
@@ -151,8 +138,6 @@ export function jsonImportView() {
     }
     dyn.replaceChildren(...kids);
   }
-
-  // ---------- the part that does not change ----------
   const input = el("input", { type: "file", accept: ".json,application/json", multiple: "", "aria-label": "Choose JSON files" });
   input.addEventListener("change", () => { addFiles([...input.files]); input.value = ""; });
   const zone = el("div", { class: "drop" }, el("p", {}, "Drop JSON files here, or choose them"), input);
@@ -162,7 +147,7 @@ export function jsonImportView() {
 
   const downloadExample = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(EXAMPLE, null, 2)], { type: "application/json" }));
-    el("a", { href: url, download: "class-hub-example.json" }).click();
+    el("a", { href: url, download: "unimesh-example.json" }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
